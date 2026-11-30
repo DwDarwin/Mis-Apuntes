@@ -1,8 +1,7 @@
-## DW NOTAS
+## DW NOTAS   V.1.01
 --- 
 
-Presentacion Spring 1 y 2
-
+Creado por: **Darwin Noriega Martinez**
 ---
 # 1. DESCRIPCION DEL PROYECTO "DW NOTAS"
 
@@ -10,26 +9,26 @@ Esta aplicacion web esta orientada a la organizacion y seguimiento de las activi
 el objetivo principal es llevar una planificacion de las tareas, consultar materias, el progreso de las actividades 
 facilitando una vision mas clara y controlada de estos compromisos academicos. 
 
-Tambien esta orientado a facilitar las consultas de tareas por medio de un chat potencializado con IA dentro de la aplicacion
+
 
 ---
-# 2. ARQUITECTURA 
+# 2. ARQUITECTURA Y ORGANIZACION
 
-La organizacion estructural de la agenda esta separada por responsabilidades 
+El frontend de DW NOTAS está organizado mediante una estructura modular que separa los archivos de estilos, la lógica de programación y las vistas de la aplicación. Esta distribución facilita el mantenimiento, la reutilización de código y la independencia de las funcionalidades.
 
-frontend:
+**frontend:**
 - HTML
 - CSS
 - JavaScript 
 
-Backend (No integrado en este spring)
+**Backend**
 
 - Java
 - Spring Boot
 
-Base de datos (no integrado en este spring)
+**Base de datos**
 
-- MySql
+- PostgreSQL
 
 
 Contruccion del Frontend: Se construyó el frondend con Html5, CSS3 con apoyo de estilos y diseños de Bootstrap para la interfaz.
@@ -38,12 +37,35 @@ secciones ( navegacion, tareas de hoy, todas las tareas, materias y progreso).
 
 para la interfaz se usó una tematica oscura con un color neon como principal, se crean contrastes intuitivos con los botones y tarjetas. 
 
-Mis apuntes
-index.html
--CSS (carpeta)
-secciones de estilos
--JS (carpeta)
-secciones de funcionalidades e integracion
+# Mis apuntes
+
+**index.html**
+La aplicación cuenta con archivos HTML como index.html y login.html, 
+
+**Archivos CSS:**
+
+- root.css: define las variables globales, como la paleta de colores y otros valores reutilizables.
+- style.css: contiene estilos generales de la aplicación.
+- main.css: reúne los estilos correspondientes a la estructura principal.
+- auth/auth.css: define los estilos de autenticación.
+- actividades.css: contiene los estilos de la sección de actividades.
+- materias.css: establece la apariencia de la gestión de materias.
+- nueva-actividad.css: contiene los estilos del formulario de creación de actividades.
+- progreso.css: define los estilos de la sección de seguimiento del progreso.
+
+
+**Organización de la lógica – JavaScript**
+La carpeta js contiene módulos independientes que implementan el comportamiento y las funcionalidades de la aplicación:
+
+- api.js: centraliza la comunicación con el backend mediante solicitudes a los servicios de la API REST.
+- main.js: gestiona la inicialización y el comportamiento general de la aplicación.
+- navegacion.js: controla los mecanismos de navegación entre las diferentes secciones.
+- auth/auth.js: gestiona las funcionalidades relacionadas con la autenticación de usuarios.
+- actividades.js: administra las operaciones y la lógica de las actividades académicas.
+- materias.js: gestiona las materias registradas por los usuarios.
+- nueva-actividad.js: controla el formulario de creación de actividades y sus validaciones.
+- progreso.js: gestiona la información presentada en el seguimiento del progreso académico.
+- perfil-usuario.js: contiene las funcionalidades relacionadas con el perfil del usuario.
 
 ---
 # 3. ESTRUCTURA DE LA AGENDA 
@@ -74,7 +96,16 @@ barra de progreso por materia
 Este boton que registra las actividades cuenta con un formulario que debe diligenciarse bajo ciertos parametros de aceptacion para cada campo 
 
 ---
-# 4. PERSISTENCIA DE DATOS (BD aun no implementada)
+# 4. Comunicación entre módulos
+La aplicación utiliza eventos personalizados de JavaScript para mantener sincronizadas las diferentes secciones.
 
-Se estan almacenando datos de pruebas que estan definidos en JavaScript para que se muestren en las vistas los eventos que las sincronizan son de prueba y los eventos que recibiran de la base de datos estan comentados para evitar duplicidad o erores al momento de ejecutar la version actual. 
+Por ejemplo, cuando se crea o modifica una actividad, se emite el evento actividadesActualizadas, que permite actualizar las vistas correspondientes sin tener que duplicar la lógica de gestión.
+
+---
+# 5. PERSISTENCIA DE DATOS 
+
+DW NOTAS cuenta con un backend desarrollado con Spring Boot, encargado de gestionar la lógica del servidor, procesar las solicitudes del frontend y administrar la información de los usuarios.
+La aplicación utiliza una base de datos PostgreSQL, alojada en la plataforma Neon, donde se almacenan de manera persistente los datos del sistema.
+La comunicación entre el frontend y el backend se realiza mediante una API REST, permitiendo gestionar las actividades y materias de cada usuario de forma independiente.
+La arquitectura contempla múltiples cuentas de usuario, garantizando que cada estudiante tenga acceso únicamente a su propia información.
 
