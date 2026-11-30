@@ -60,6 +60,9 @@ button {
     color: var(--acento-principal);
     font-size: 27px;
 }
+.marca .version {
+    font-size: 0.65em;
+}
 
 
 /* Perfil del usuario en el menú lateral */

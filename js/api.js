@@ -1,4 +1,4 @@
-const API_URL = "https://backend-agenda-personal.onrender.com";
+const API_URL = "http://localhost:8080";
 
 const CLAVE_TOKEN = "token";
 const CLAVE_USUARIO = "usuario";
